@@ -6,6 +6,9 @@ minimumReleaseAgeExclude:
   - "apify"
   - "crawlee"
   - "got-scraping"
+  - "fingerprint-generator"
+  - "header-generator"
+  - "generative-bayesian-network"
 
 onlyBuiltDependencies:
   - better-sqlite3
