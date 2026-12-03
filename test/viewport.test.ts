@@ -68,7 +68,9 @@ describe("window size", () => {
 				width: window.innerWidth,
 				height: window.innerHeight,
 			}));
-			expect(size.width).toBe(1650);
+			// Some generated fingerprints take a scrollbar's width off innerWidth
+			expect(size.width).toBeGreaterThan(1600);
+			expect(size.width).toBeLessThanOrEqual(1650);
 			expect(size.height).toBeLessThanOrEqual(1080);
 			expect(size).not.toEqual({ width: 1280, height: 720 });
 		} finally {

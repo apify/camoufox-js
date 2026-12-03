@@ -24,7 +24,7 @@
 		"url": "https://github.com/apify/camoufox-js/issues"
 	},
 	"engines": {
-		"node": ">= 22"
+		"node": ">= 22.13"
 	},
 	"license": "MPL-2.0",
 	"description": "Experimental JS port of Camoufox for Python.",
@@ -34,7 +34,7 @@
 		"better-sqlite3": "^13.0.1",
 		"cli-progress": "^3.12.0",
 		"commander": "^14.0.0",
-		"fingerprint-generator": "^2.1.86",
+		"fingerprint-generator": "^3.0.0",
 		"glob": "^13.0.0",
 		"impit": "^0.14.1",
 		"language-tags": "^2.0.1",
