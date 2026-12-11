@@ -21,7 +21,7 @@ on:
 
 permissions:
     id-token: write # Required for OIDC
-    contents: write # Required to push updates
+    contents: read
 
 jobs:
     build_and_test:
@@ -43,7 +43,6 @@ jobs:
             -   name: Checkout repository
                 uses: actions/checkout@v6.1.0
                 with:
-                    token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
                     fetch-depth: 0
 
             -   name: Set up Node.js
@@ -54,7 +53,7 @@ jobs:
                     registry-url: 'https://registry.npmjs.org'
 
             -   name: Install pnpm and dependencies
-                uses: apify/actions/pnpm-install@v1.1.2
+                uses: apify/actions/pnpm-install@v1.15.0
 
             -   name: Run TypeScript build
                 run: pnpm build
@@ -62,22 +61,24 @@ jobs:
             -   name: Bump version to custom version
                 if: ${{ github.event.inputs.version == 'custom' && github.event.inputs.custom_version != '' }}
                 run: pnpm version --no-git-tag-version ${{ github.event.inputs.custom_version }}
-                env:
-                    GIT_USER: 'noreply@apify.com:${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}'
-                    GH_TOKEN: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
 
             -   name: Bump version to ${{ github.event.inputs.version }} version
                 if: ${{ github.event.inputs.version != 'custom' }}
                 run: pnpm version --no-git-tag-version ${{ github.event.inputs.version }}
-                env:
-                    GIT_USER: 'noreply@apify.com:${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}'
-                    GH_TOKEN: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+
+            -   name: Get Open Source Release Bot token
+                id: app-token
+                uses: apify/actions/get-github-app-token@v1.15.0
+                with:
+                    app: apify-open-source-release-bot
+                    permissions: |
+                        contents: write
 
             -   name: Commit changes
                 id: commit
-                uses: apify/actions/signed-commit@v1.2.0
+                uses: apify/actions/signed-commit@v1.15.0
                 with:
-                    github-token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+                    github-token: ${{ steps.app-token.outputs.token }}
                     message: 'chore(release): Update package version [skip ci]'
                     pull: '--rebase --autostash'
 
