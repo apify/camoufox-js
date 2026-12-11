@@ -7,6 +7,7 @@ workflows:
         - 'actions/checkout@v6.1.0'
         - 'actions/setup-node@v6.5.0'
         - 'apify/actions@v1.1.2'
+        - 'apify/actions@v1.15.0'
         - 'apify/actions@v1.2.0'
     '.github/workflows/test.yml':
         - 'actions/checkout@v6.1.0'
@@ -49,6 +50,11 @@ dependencies:
             - 'actions/cache@v4'
             - 'pierotofy/set-swap-space@v1.0'
             - 'pnpm/action-setup@v6.0.8'
+    'apify/actions@v1.15.0':
+        ref: 'v1.15.0'
+        commit: 'sha1-fdcde7e606040a4668377b94402d43f37acd5b19'
+        owner_id: 24586296
+        repo_id: 1238646352
     'apify/actions@v1.2.0':
         ref: 'v1.2.0'
         commit: 'sha1-759dbf815126db4195f96d702fce40aa64583a21'
