@@ -53,7 +53,7 @@ jobs:
                     registry-url: 'https://registry.npmjs.org'
 
             -   name: Install pnpm and dependencies
-                uses: apify/actions/pnpm-install@v1.1.2
+                uses: apify/actions/pnpm-install@v1.15.0
 
             -   name: Run TypeScript build
                 run: pnpm build
@@ -76,7 +76,7 @@ jobs:
 
             -   name: Commit changes
                 id: commit
-                uses: apify/actions/signed-commit@v1.2.0
+                uses: apify/actions/signed-commit@v1.15.0
                 with:
                     github-token: ${{ steps.app-token.outputs.token }}
                     message: 'chore(release): Update package version [skip ci]'
